@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeBurger - Hamburgueria Artesanal</title>
+    <style>
+        /* Estilos Gerais */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        /* 1. Cabeçalho */
+        header {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: #ff9f1c;
+            font-size: 1.8rem;
+        }
+
+        .logo p {
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff9f1c;
+        }
+
+        /* 2. Banner Principal */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200') center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #ff9f1c;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+        }
+
+        /* Títulos de Seções */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin: 40px 0 20px;
+            color: #1a1a1a;
+            text-transform: uppercase;
+        }
+
+        /* 3. Promoções */
+        .promocoes-container {
+            background-color: #ff9f1c;
+            color: #1a1a1a;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        /* 4. Categorias e Produtos */
+        .category-title {
+            font-size: 1.5rem;
+            border-left: 5px solid #ff9f1c;
+            padding-left: 10px;
+            margin: 30px 0 15px;
+            color: #222;
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card-produto {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-produto img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-body h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .card-body p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .preco {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e63946;
+            margin-bottom: 10px;
+        }
+
+        .btn-comprar {
+            background-color: #ff9f1c;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background-color: #e58e00;
+        }
+
+        /* 5. Carrinho Simulado */
+        .carrinho-box {
+            background: #fff;
+            border: 2px dashed #ff9f1c;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+
+        .carrinho-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+
+        /* 6. Sobre */
+        .sobre-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .sobre-content p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        /* 7. Contato e Formulário */
+        .contato-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* 8. Rodapé */
+        footer {
+            background-color: #1a1a1a;
+            color: #fff;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .social-links a {
+            color: #ff9f1c;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>🍔 CodeBurger</h1>
+                <p>O sabor na medida certa!</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#cardapio">Cardápio</a></li>
+                    <li><a href="#promocoes">Promoções</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h2>CodeBurger Artesanal</h2>
+        <p>O melhor sabor da cidade está aqui!</p>
+    </section>
+
+    <div class="container">
+
+        <section id="promocoes">
+            <h3 class="section-title">🔥 Promoções Especiais</h3>
+            <div class="promocoes-container">
+                <h3>Combo Dev Supreme: Burger Duplo + Batata Média + Refri 500ml com 25% OFF!</h3>
+                <p>Válido de Terça a Quinta-feira em pedidos acima de R$ 40,00.</p>
+            </div>
+        </section>
+
+        <section id="cardapio">
+            <h3 class="section-title">📜 Nosso Cardápio</h3>
+
+            <h4 class="category-title">🍔 Hambúrgueres</h4>
+            <div class="grid-produtos">
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="X-Bacon">
+                    <div class="card-body">
+                        <h4>X-Bacon Classic</h4>
+                        <p>Pão brioche, hambúrguer artesanal 180g, queijo cheddar, bacon crocante e molho especial.</p>
+                        <div class="preco">R$ 32,90</div>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=500" alt="Double Cheese">
+                    <div class="card-body">
+                        <h4>Double Cheese Burger</h4>
+                        <p>Pão com gergelim, dois hambúrgueres de 150g, duplo queijo prato, picles e maionese da casa.</p>
+                        <div class="preco">R$ 36,90</div>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=500" alt="Veggie Burger">
+                    <div class="card-body">
+                        <h4>Veggie Green</h4>
+                        <p>Pão integral, hambúrguer de grão-de-bico, queijo muçarela, alface, tomate e maionese verde.</p>
+                        <div class="preco">R$ 29,90</div>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="category-title">🍟 Porções</h4>
+            <div class="grid-produtos">
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500" alt="Batata Frita">
+                    <div class="card-body">
+                        <h4>Batata Suprema</h4>
+                        <p>Porção de batatas rústicas cobertas com queijo cheddar cremoso e bacon em cubos.</p>
+                        <div class="preco">R$ 24,90</div>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=500" alt="Onion Rings">
+                    <div class="card-body">
+                        <h4>Onion Rings</h4>
+                        <p>Anéis de cebola empanados e crocantes, acompanhados de molho barbecue artesanal.</p>
+                        <div class="preco">R$ 21,90</div>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500" alt="Nuggets">
+                    <div class="card-body">
+                        <h4>Chicken Nuggets</h4>
+                        <p>12 unidades de empanados de frango super crocantes com molho de mostarda e mel.</p>
+                        <div class="preco">R$ 22,90</div>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="category-title">🥤 Bebidas</h4>
+            <div class="grid-produtos">
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=500" alt="Refrigerante">
+                    <div class="card-body">
+                        <h4>Refrigerante Lata 350ml</h4>
+                        <p>Coca-Cola, Coca Zero, Guaraná Antarctica ou Sprite bem gelados.</p>
+                        <div class="preco">R$ 6,50</div>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?w=500" alt="Suco Natural">
+                    <div class="card-body">
+                        <h4>Suco Natural 500ml</h4>
+                        <p>Suco natural feito na hora nos sabores Laranja, Limão ou Morango.</p>
+                        <div class="preco">R$ 9,90</div>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500" alt="Milkshake">
+                    <div class="card-body">
+                        <h4>Milkshake Clássico 400ml</h4>
+                        <p>Milkshake cremoso disponível nos sabores Chocolate, Nutella ou Morango.</p>
+                        <div class="preco">R$ 18,90</div>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="category-title">🍰 Sobremesas</h4>
+            <div class="grid-produtos">
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500" alt="Brownie">
+                    <div class="card-body">
+                        <h4>Brownie com Sorvete</h4>
+                        <p>Brownie quente de chocolate com nozes acompanhado de uma bola de sorvete de baunilha.</p>
+                        <div class="preco">R$ 19,90</div>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=500" alt="Pudim">
+                    <div class="card-body">
+                        <h4>Pudim de Leite Condensado</h4>
+                        <p>Fatia individual do tradicional pudim caseiro bem lisinho e com calda de caramelo.</p>
+                        <div class="preco">R$ 12,00</div>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500" alt="Churros">
+                    <div class="card-body">
+                        <h4>Mini Churros</h4>
+                        <p>Porção com 6 mini churros crocantes recheados com muito doce de leite puro.</p>
+                        <div class="preco">R$ 15,90</div>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="carrinho-box">
+            <h3>🛒 Seu Carrinho (Simulado)</h3>
+            <div class="carrinho-item">
+                <span>1x X-Bacon Classic</span>
+                <span>R$ 32,90</span>
+            </div>
+            <div class="carrinho-item">
+                <span>1x Batata Suprema</span>
+                <span>R$ 24,90</span>
+            </div>
+            <div class="carrinho-item">
+                <span>1x Refrigerante Lata 350ml</span>
+                <span>R$ 6,50</span>
+            </div>
+            <div class="carrinho-item" style="font-weight: bold; font-size: 1.2rem; margin-top: 10px; border-top: 2px solid #333;">
+                <span>Total Estimado:</span>
+                <span style="color: #e63946;">R$ 64,30</span>
+            </div>
+            <button class="btn-comprar" style="margin-top: 15px; background-color: #27ae60;">Finalizar Pedido Simulado</button>
+        </section>
+
+        <section id="sobre">
+            <h3 class="section-title">📖 Sobre o Restaurante</h3>
+            <div class="sobre-content">
+                <p>Fundado no ano de 2021 por amantes de gastronomia e tecnologia, o <strong>CodeBurger</strong> nasceu com a proposta inovadora de unir ingredientes selecionados e alta gastronomia rápida em um ambiente moderno e aconchegante.</p>
+                <p>Nossa história começou em uma pequena cozinha industrial, servindo apenas via delivery. O sucesso foi tão grande que rapidamente expandimos para um espaço físico completo, onde atendemos centenas de clientes diariamente com muito carinho.</p>
+                <p><strong>Nossa Missão:</strong> Proporcionar momentos inesquecíveis de felicidade através de hambúrgueres artesanais de altíssima qualidade, com atendimento ágil, preço justo e transparência total com nossos consumidores.</p>
+                <p><strong>Nossos Diferenciais:</strong></p>
+                <ul>
+                    <li>Carnes 100% bovinas moídas diariamente sem adição de conservantes;</li>
+                    <li>Pães frescos assados todos os dias na própria casa;</li>
+                    <li>Molhos exclusivos com receitas secretas e desenvolvidas por nossos chefs;</li>
+                    <li>Opções vegetarianas preparadas em grelhas separadas para garantir total respeito ao cliente.</li>
+                </ul>
+                <br>
+                <p><strong>Horário de Funcionamento:</strong> Segunda a Sexta-feira, das 18h00 às 23h30. Sábados, Domingos e Feriados, das 18h00 às 00h30.</p>
+            </div>
+        </section>
+
+        <section id="contato">
+            <h3 class="section-title">📞 Entre em Contato</h3>
+            <div class="contato-wrapper">
+                <div>
+                    <h4>Informações de Atendimento</h4>
+                    <br>
+                    <p><strong>Telefone:</strong> (11) 3333-4444</p>
+                    <p><strong>WhatsApp:</strong> (11) 99999-8888</p>
+                    <p><strong>E-mail:</strong> contato@codeburger.com.br</p>
+                    <p><strong>Endereço:</strong> Rua dos Devs, nº 1010 - Bairro Tecno - São Paulo/SP</p>
+                    <p><strong>Horário de Atendimento:</strong> Diariamente das 17h00 às 23h00</p>
+                </div>
+
+                <div>
+                    <h4>Envie uma Mensagem</h4>
+                    <br>
+                    <form action="#" method="post" onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso!');">
+                        <div class="form-group">
+                            <label for="nome">Nome:</label>
+                            <input type="text" id="nome" required placeholder="Seu nome completo">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail:</label>
+                            <input type="email" id="email" required placeholder="seu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefone">Telefone:</label>
+                            <input type="tel" id="telefone" placeholder="(00) 00000-0000">
+                        </div>
+                        <div class="form-group">
+                            <label for="mensagem">Mensagem:</label>
+                            <textarea id="mensagem" rows="4" required placeholder="Digite sua dúvida ou sugestão..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-comprar">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <p><strong>CodeBurger Artesanal</strong> &copy; 2026 - Todos os direitos reservados.</p>
+            <p><strong>Aluno:</strong> Nome do Aluno | <strong>Turma:</strong> 3º Ano B | <strong>Disciplina:</strong> Desenvolvimento Web</p>
+            <div class="social-links" style="margin-top: 10px;">
+                <a href="#">Instagram</a> | 
+                <a href="#">Facebook</a> | 
+                <a href="#">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
